@@ -38,14 +38,14 @@ export function useInView<T extends Element>(threshold = 0.15) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold });
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold });
     io.observe(el);
     return () => io.disconnect();
   }, [threshold]);
   return [ref, inView] as const;
 }
 
-export function Reveal({ as: Tag = "div", className, children, delay = 0, img = false }: { as?: ElementType; className?: string; children: ReactNode; delay?: number; img?: boolean }) {
+export function Reveal({ as: Tag = "div", className, children, delay = 0, img = false }: { as?: ElementType; className?: string | undefined; children: ReactNode; delay?: number; img?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
     <Tag ref={ref} className={cn(img ? "reveal-img" : "reveal", inView && "is-in", className)} style={{ transitionDelay: `${delay}ms` }}>

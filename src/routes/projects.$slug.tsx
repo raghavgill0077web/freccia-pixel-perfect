@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { pageMeta, projects } from "@/lib/site";
+import { pageMeta, projects, type Project } from "@/lib/site";
 import { Container, Edit, Label, Reveal } from "@/components/site/kit";
 import { BeforeAfter, FinalCta, ProjectCard } from "@/components/site/sections";
 
@@ -20,8 +20,8 @@ export const Route = createFileRoute("/projects/$slug")({
 
 function ProjectPage() {
   const { project: p } = Route.useLoaderData();
-  const [a, b, c, d] = p.gallery;
-  const next = projects[(projects.findIndex((x) => x.slug === p.slug) + 1) % projects.length];
+  const [a, b, c, d] = p.gallery as [Project["gallery"][number], Project["gallery"][number], Project["gallery"][number], Project["gallery"][number]];
+  const next = projects[(projects.findIndex((x) => x.slug === p.slug) + 1) % projects.length]!;
   return (
     <>
       <section className="section-dark relative flex min-h-[90svh] items-end overflow-hidden">
@@ -80,7 +80,7 @@ function ProjectPage() {
   );
 }
 
-function Figure({ src, caption, className, wrap }: { src: string; caption: string; className?: string; wrap?: string }) {
+function Figure({ src, caption, className, wrap }: { src: string; caption: string; className?: string; wrap?: string | undefined }) {
   return (
     <Reveal img className={wrap}>
       <figure>

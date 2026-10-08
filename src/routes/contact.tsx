@@ -116,10 +116,10 @@ function ContactPage() {
                 {step === 4 && (
                   <fieldset><legend className="display-md">How can we reach you?</legend>
                     <div className="mt-10 grid gap-8 sm:grid-cols-2">
-                      <Field label="First Name" value={d.firstName} onChange={(v) => set("firstName", v)} error={errors.firstName} autoComplete="given-name" />
-                      <Field label="Last Name" value={d.lastName} onChange={(v) => set("lastName", v)} error={errors.lastName} autoComplete="family-name" />
-                      <Field label="Email" type="email" value={d.email} onChange={(v) => set("email", v)} error={errors.email} autoComplete="email" />
-                      <Field label="Phone" type="tel" value={d.phone} onChange={(v) => set("phone", v)} error={errors.phone} autoComplete="tel" />
+                      <Field label="First Name" value={d.firstName} onChange={(v) => set("firstName", v)} error={errors["firstName"]} autoComplete="given-name" />
+                      <Field label="Last Name" value={d.lastName} onChange={(v) => set("lastName", v)} error={errors["lastName"]} autoComplete="family-name" />
+                      <Field label="Email" type="email" value={d.email} onChange={(v) => set("email", v)} error={errors["email"]} autoComplete="email" />
+                      <Field label="Phone" type="tel" value={d.phone} onChange={(v) => set("phone", v)} error={errors["phone"]} autoComplete="tel" />
                     </div>
                   </fieldset>
                 )}
@@ -148,7 +148,7 @@ function Choice({ label, active, onClick, small }: { label: string; active: bool
   );
 }
 
-function Field({ label, value, onChange, type = "text", error, autoComplete }: { label: string; value: string; onChange: (v: string) => void; type?: string; error?: string; autoComplete?: string }) {
+function Field({ label, value, onChange, type = "text", error, autoComplete }: { label: string; value: string; onChange: (v: string) => void; type?: string; error?: string | undefined; autoComplete?: string }) {
   return (
     <label className="block">
       <span className="eyebrow text-muted-foreground">{label}</span>

@@ -34,7 +34,7 @@ export function ServicesList() {
   );
 }
 
-export function ProjectCard({ p, className, imgClass }: { p: Project; className?: string; imgClass?: string }) {
+export function ProjectCard({ p, className, imgClass }: { p: Project; className?: string | undefined; imgClass?: string | undefined }) {
   return (
     <Link to="/projects/$slug" params={{ slug: p.slug }} className={cn("group block", className)}>
       <div className="relative overflow-hidden bg-charcoal">
