@@ -1,0 +1,10 @@
+[build]
+  command = "bun run build"
+  # Nitro auto-selects its Netlify preset on Netlify builds: static assets go to
+  # dist/ and the SSR handler is emitted as a Netlify Function automatically.
+  publish = "dist"
+
+[build.environment]
+  # bun.lock uses configVersion 1 and bunfig.toml uses minimumReleaseAge,
+  # both of which require Bun 1.3+.
+  BUN_VERSION = "1.3.12"
